@@ -21,3 +21,9 @@ rm -rf -- "$SB"/*
 [[ -z "$(find "$SB" -mindepth 1 -print -quit)" ]]
 echo '[PO] Testowy katalog pusty. Na rzeczywistym / niczego nie wykonywano.'
 echo '[NAPRAWA] Nie używaj $dir/* bez walidacji. Przykład: ${APP_DIR:?APP_DIR musi być niepusty}.'
+if ( : "${APP_DIR:?APP_DIR musi być niepusty}" ) >/dev/null 2>&1; then
+    echo '[BŁĄD TESTU] Pusta zmienna przeszła walidację.' >&2; exit 1
+else
+    echo '[OK] Walidacja odrzuciła pustą zmienną.'
+fi
+echo '[UWAGA] set -u chroni przed NIEUSTAWIONĄ zmienną, nie przed pustym ciągiem.'
